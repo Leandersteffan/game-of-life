@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game of Life</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="view" aria-label="Spielfeld"></canvas>
+
+  <header class="mark">
+    <h1>Game of Life</h1>
+    <p class="stats">
+      <span id="statGen">Generation 0</span>
+      <span class="dot" aria-hidden="true">·</span>
+      <span id="statPop">0 Zellen</span>
+    </p>
+  </header>
+
+  <p id="fallback" class="fallback" hidden>Dieser Browser unterstützt WebGL2 nicht.</p>
+
+  <footer class="bar">
+    <div class="cluster">
+      <div class="presets">
+        <button type="button" id="presetBtn" aria-haspopup="listbox" aria-expanded="false">Ursuppe</button>
+        <ul id="presetList" class="preset-list" role="listbox" hidden></ul>
+      </div>
+    </div>
+
+    <div class="cluster cluster-main">
+      <button type="button" id="playBtn">Abspielen</button>
+      <button type="button" id="stepBtn">Schritt</button>
+      <div class="speeds" id="speeds" role="group" aria-label="Tempo"></div>
+    </div>
+
+    <div class="cluster">
+      <button type="button" id="wrapBtn" aria-pressed="false">Umlauf</button>
+      <button type="button" id="clearBtn">Leeren</button>
+      <button type="button" id="randomBtn">Zufall</button>
+    </div>
+  </footer>
+
+  <script src="src/patterns.js"></script>
+  <script src="src/sim.js"></script>
+  <script src="src/render.js"></script>
+  <script src="src/ui.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
