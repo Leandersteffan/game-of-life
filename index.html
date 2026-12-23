@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,37 +7,37 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <canvas id="view" aria-label="Spielfeld"></canvas>
+  <canvas id="view" aria-label="Board"></canvas>
 
   <header class="mark">
     <h1>Game of Life</h1>
     <p class="stats">
       <span id="statGen">Generation 0</span>
       <span class="dot" aria-hidden="true">·</span>
-      <span id="statPop">0 Zellen</span>
+      <span id="statPop">0 cells</span>
     </p>
   </header>
 
-  <p id="fallback" class="fallback" hidden>Dieser Browser unterstützt WebGL2 nicht.</p>
+  <p id="fallback" class="fallback" hidden>This browser does not support WebGL2.</p>
 
   <footer class="bar">
     <div class="cluster">
       <div class="presets">
-        <button type="button" id="presetBtn" aria-haspopup="listbox" aria-expanded="false">Ursuppe</button>
+        <button type="button" id="presetBtn" aria-haspopup="listbox" aria-expanded="false">Soup</button>
         <ul id="presetList" class="preset-list" role="listbox" hidden></ul>
       </div>
     </div>
 
     <div class="cluster cluster-main">
-      <button type="button" id="playBtn">Abspielen</button>
-      <button type="button" id="stepBtn">Schritt</button>
-      <div class="speeds" id="speeds" role="group" aria-label="Tempo"></div>
+      <button type="button" id="playBtn">Play</button>
+      <button type="button" id="stepBtn">Step</button>
+      <div class="speeds" id="speeds" role="group" aria-label="Speed"></div>
     </div>
 
     <div class="cluster">
-      <button type="button" id="wrapBtn" aria-pressed="false">Umlauf</button>
-      <button type="button" id="clearBtn">Leeren</button>
-      <button type="button" id="randomBtn">Zufall</button>
+      <button type="button" id="wrapBtn" aria-pressed="false">Wrap</button>
+      <button type="button" id="clearBtn">Clear</button>
+      <button type="button" id="randomBtn">Random</button>
     </div>
   </footer>
 

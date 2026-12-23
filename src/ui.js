@@ -29,7 +29,7 @@
       b.type = "button";
       b.dataset.speed = String(s.value);
       b.textContent = s.label;
-      b.title = s.value === 0 ? "So schnell wie möglich" : s.value + " Generationen pro Sekunde";
+      b.title = s.value === 0 ? "As fast as possible" : s.value + " generations per second";
       speeds.appendChild(b);
     });
 
@@ -45,7 +45,7 @@
     });
 
     function setPlaying(playing) {
-      playBtn.textContent = playing ? "Pause" : "Abspielen";
+      playBtn.textContent = playing ? "Pause" : "Play";
       playBtn.classList.toggle("is-on", playing);
     }
 
@@ -69,7 +69,7 @@
 
     function setStats(generation, population) {
       statGen.textContent = "Generation " + generation;
-      statPop.textContent = population + (population === 1 ? " Zelle" : " Zellen");
+      statPop.textContent = population + (population === 1 ? " cell" : " cells");
     }
 
     function closePresets() {

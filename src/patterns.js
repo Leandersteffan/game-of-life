@@ -144,7 +144,7 @@ OOO
   GOL.PRESETS = [
     {
       id: "soup",
-      name: "Ursuppe",
+      name: "Soup",
       wrap: false,
       speed: 30,
       soup: 0.3,
@@ -152,7 +152,7 @@ OOO
     },
     {
       id: "gosper",
-      name: "Gosper-Kanone",
+      name: "Gosper gun",
       wrap: false,
       speed: 12,
       pattern: GOSPER,
@@ -161,7 +161,7 @@ OOO
     },
     {
       id: "acorn",
-      name: "Eichel",
+      name: "Acorn",
       wrap: false,
       speed: 12,
       pattern: ACORN,
@@ -188,7 +188,7 @@ OOO
     },
     {
       id: "storm",
-      name: "Gleitersturm",
+      name: "Glider storm",
       wrap: false,
       speed: 12,
       build: gliderStorm,
@@ -197,7 +197,7 @@ OOO
     },
     {
       id: "pulsars",
-      name: "Pulsare",
+      name: "Pulsars",
       wrap: false,
       speed: 4,
       build: pulsarField,
@@ -206,7 +206,7 @@ OOO
     },
     {
       id: "fleet",
-      name: "Raumschiff-Flotte",
+      name: "Ship fleet",
       wrap: true,
       speed: 12,
       build: shipFleet,
@@ -215,7 +215,7 @@ OOO
     },
     {
       id: "empty",
-      name: "Leeres Feld",
+      name: "Empty field",
       wrap: false,
       speed: 12,
       empty: true,
