@@ -3,7 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
   <title>Game of Life</title>
+  <script>
+    // Set the theme before the first paint, so the page does not flash.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("gol-theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      }
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -18,29 +30,46 @@
     </p>
   </header>
 
+  <div class="view-tools" role="toolbar" aria-label="View">
+    <button type="button" id="zoomOutBtn" aria-label="Zoom out" title="Zoom out (−)">−</button>
+    <span id="zoomLabel" class="zoom-label" title="Screen pixels per cell">1.0×</span>
+    <button type="button" id="zoomInBtn" aria-label="Zoom in" title="Zoom in (+)">+</button>
+    <button type="button" id="fitBtn" title="Show the whole board (F)">Fit</button>
+    <button type="button" id="themeBtn" class="icon" aria-label="Switch to light theme" title="Theme (T)">
+      <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path>
+      </svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+        <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path>
+      </svg>
+    </button>
+  </div>
+
   <p id="fallback" class="fallback" hidden>This browser does not support WebGL2.</p>
 
   <footer class="bar">
     <div class="cluster">
       <div class="presets">
-        <button type="button" id="presetBtn" aria-haspopup="listbox" aria-expanded="false">Soup</button>
-        <ul id="presetList" class="preset-list" role="listbox" hidden></ul>
+        <button type="button" id="presetBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="presetList">Soup</button>
+        <ul id="presetList" class="preset-list" role="menu" aria-label="Worlds" hidden></ul>
       </div>
     </div>
 
     <div class="cluster cluster-main">
-      <button type="button" id="playBtn">Play</button>
-      <button type="button" id="stepBtn">Step</button>
+      <button type="button" id="playBtn" title="Play or pause (Space)">Play</button>
+      <button type="button" id="stepBtn" title="One generation (. or →)">Step</button>
       <div class="speeds" id="speeds" role="group" aria-label="Speed"></div>
     </div>
 
     <div class="cluster">
-      <button type="button" id="wrapBtn" aria-pressed="false">Wrap</button>
-      <button type="button" id="clearBtn">Clear</button>
-      <button type="button" id="randomBtn">Random</button>
+      <button type="button" id="wrapBtn" aria-pressed="false" title="Join opposite edges">Wrap</button>
+      <button type="button" id="clearBtn" title="Clear the board (C)">Clear</button>
+      <button type="button" id="randomBtn" title="New soup (R)">Random</button>
     </div>
   </footer>
 
+  <script src="src/gl.js"></script>
   <script src="src/patterns.js"></script>
   <script src="src/sim.js"></script>
   <script src="src/render.js"></script>

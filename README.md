@@ -15,12 +15,16 @@ Open `index.html` in a browser with WebGL2. There is nothing to install.
 ## Play
 
 - Draw with the left mouse button. A stroke that starts on a live cell erases. A stroke that starts on a dead cell paints.
-- Pan with the right or middle button, or hold Shift and drag.
-- Zoom with the wheel.
+- Pan with the right or middle button, or hold Shift and drag. W, A, S and D pan too.
+- Zoom with the wheel or a trackpad pinch, towards the cursor. Plus and minus zoom in and out, F or 0 shows the whole board.
+- On a touch screen, one finger draws, a tap toggles a cell, and two fingers pinch and pan.
 - Space starts and pauses. Period, or the right arrow, takes one step.
 - C clears the board. R fills a new soup.
+- T switches between the dark and the light theme. The page follows the system setting until you pick one.
 
 Speed is 1, 4, 12, 30, or 60 generations per second. Max runs as many generations as a frame can carry.
+
+Zoomed far out, where a screen pixel covers several cells, the board shows how dense the cells are instead of single cells. With wrap on, the board repeats in every direction, and a faint line marks where it joins.
 
 ## Prepared worlds
 
